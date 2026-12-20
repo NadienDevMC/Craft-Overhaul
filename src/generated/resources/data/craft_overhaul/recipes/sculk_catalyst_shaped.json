@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "d": [
+      {
+        "item": "minecraft:deepslate"
+      },
+      {
+        "item": "minecraft:cobbled_deepslate"
+      }
+    ],
+    "e": {
+      "item": "minecraft:echo_shard"
+    }
+  },
+  "pattern": [
+    " e ",
+    "aea",
+    "ddd"
+  ],
+  "result": {
+    "item": "minecraft:sculk_catalyst"
+  },
+  "show_notification": true
+}

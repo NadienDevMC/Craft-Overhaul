@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:sand"
+    },
+    "b": {
+      "item": "minecraft:sea_pickle"
+    }
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "item": "minecraft:suspicious_sand",
+    "nbt": "{BlockEntityTag:{LootTable:\"minecraft:archaeology/ocean_ruin_warm\"}}"
+  },
+  "show_notification": true
+}

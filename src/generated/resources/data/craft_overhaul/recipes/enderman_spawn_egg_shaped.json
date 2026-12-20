@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": {
+      "item": "minecraft:ender_pearl"
+    },
+    "h": {
+      "item": "minecraft:egg"
+    },
+    "n": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "pattern": [
+    "hdh",
+    "dnd",
+    "hdh"
+  ],
+  "result": {
+    "item": "minecraft:enderman_spawn_egg"
+  },
+  "show_notification": true
+}

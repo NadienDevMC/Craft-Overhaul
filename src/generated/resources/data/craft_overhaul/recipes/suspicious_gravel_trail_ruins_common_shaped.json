@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:gravel"
+    },
+    "b": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "item": "minecraft:suspicious_gravel",
+    "nbt": "{BlockEntityTag:{LootTable:\"minecraft:archaeology/trail_ruins_common\"}}"
+  },
+  "show_notification": true
+}

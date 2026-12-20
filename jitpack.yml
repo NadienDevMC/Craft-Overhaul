@@ -1,0 +1,8 @@
+# BUILDS THE JARS JITPACK SERVES TO THE MODS THAT COMPILE AGAINST CRAFTOVERHAUL
+jdk:
+  - openjdk17
+# A TAG <modversion>-forge-<mcversion> (EXAMPLE 2.0.3-forge-1.20.1) IS SERVED AS
+# com.github.SrNadien:Craft-Overhaul:<tag>, WITH THE CLASSIFIER sources
+install:
+  - chmod +x gradlew
+  - ./gradlew publishToMavenLocal -x test

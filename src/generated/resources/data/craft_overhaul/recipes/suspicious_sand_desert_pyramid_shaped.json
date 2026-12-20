@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:sand"
+    },
+    "b": {
+      "item": "minecraft:chiseled_sandstone"
+    }
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "item": "minecraft:suspicious_sand",
+    "nbt": "{BlockEntityTag:{LootTable:\"minecraft:archaeology/desert_pyramid\"}}"
+  },
+  "show_notification": true
+}
