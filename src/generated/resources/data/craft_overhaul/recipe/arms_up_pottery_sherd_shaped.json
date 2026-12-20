@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "l": {
+      "item": "minecraft:brick"
+    },
+    "t": {
+      "item": "minecraft:armor_stand"
+    }
+  },
+  "pattern": [
+    "l",
+    "t"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:arms_up_pottery_sherd"
+  }
+}

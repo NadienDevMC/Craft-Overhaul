@@ -1,5 +1,9 @@
 package nadiendev.craftoverhaul.datagen;
 
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import nadiendev.craftoverhaul.CraftOverhaulMod;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -302,7 +306,7 @@ ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.STICK, 16)
     .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "stick_from_logs"));
 
 // Hilo desde lana
-ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.STRING, 16)
+ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.STRING, 4)
     .pattern("   ")
     .pattern(" a ")
     .pattern("   ")
@@ -311,7 +315,7 @@ ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.STRING, 16)
     .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "string_from_wool"));
 
       // Hilo desde telaraña
-     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.STRING, 9)
+     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.STRING, 4)
        .pattern("   ")
        .pattern(" a ")
        .pattern("   ")
@@ -414,6 +418,1290 @@ ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.TOTEM_OF_UNDYING, 1)
             .unlockedBy("has_wither_skeleton_skull", has(Items.WITHER_SKELETON_SKULL))
             .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "nether_star_recipe_uwu"));
 
+        // experience_bottle
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.EXPERIENCE_BOTTLE, 1)
+            .pattern("abc")
+            .define('a', Items.GLASS_BOTTLE)
+            .define('b', Items.GLOWSTONE_DUST)
+            .define('c', Items.LAPIS_LAZULI)
+            .unlockedBy("has_glass_bottle", has(Items.GLASS_BOTTLE))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "experience_bottle_shaped"));
 
-    }
+       // gilded_blackstone
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.GILDED_BLACKSTONE, 1)
+            .pattern("ggg")
+            .pattern("gbg")
+            .pattern("ggg")
+            .define('g', Items.GOLD_NUGGET)
+            .define('b', Items.BLACKSTONE)
+            .unlockedBy("has_gold_nugget", has(Items.GOLD_NUGGET))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "gilded_blackstone_shaped"));
+
+        // calcite
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.CALCITE, 1)
+            .pattern("ab")
+            .define('a', Items.DIORITE)
+            .define('b', Items.AMETHYST_SHARD)
+            .unlockedBy("has_diorite", has(Items.DIORITE))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "calcite_shaped"));
+
+        // ---- Bloques de champinon ----
+
+        // red_mushroom_block
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.RED_MUSHROOM_BLOCK, 1)
+            .pattern("aa")
+            .pattern("aa")
+            .define('a', Items.RED_MUSHROOM)
+            .unlockedBy("has_red_mushroom", has(Items.RED_MUSHROOM))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "red_mushroom_block_shaped"));
+
+        // brown_mushroom_block
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.BROWN_MUSHROOM_BLOCK, 1)
+            .pattern("aa")
+            .pattern("aa")
+            .define('a', Items.BROWN_MUSHROOM)
+            .unlockedBy("has_brown_mushroom", has(Items.BROWN_MUSHROOM))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "brown_mushroom_block_shaped"));
+
+        // mushroom_stem
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSHROOM_STEM, 1)
+            .pattern("rm")
+            .pattern("mr")
+            .define('r', Items.RED_MUSHROOM)
+            .define('m', Items.BROWN_MUSHROOM)
+            .unlockedBy("has_red_mushroom", has(Items.RED_MUSHROOM))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "mushroom_stem_shaped"));
+
+        // sculk_vein
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SCULK_VEIN, 8)
+            .pattern("dea")
+            .define('d', Ingredient.of(Items.DEEPSLATE, Items.COBBLED_DEEPSLATE))
+            .define('e', Items.ECHO_SHARD)
+            .define('a', Items.AMETHYST_SHARD)
+            .unlockedBy("has_deepslate", has(Items.DEEPSLATE))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "sculk_vein_shaped"));
+
+        // sculk_sensor
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SCULK_SENSOR, 1)
+            .pattern("a a")
+            .pattern(" e ")
+            .pattern("ddd")
+            .define('d', Ingredient.of(Items.DEEPSLATE, Items.COBBLED_DEEPSLATE))
+            .define('e', Items.ECHO_SHARD)
+            .define('a', Items.AMETHYST_SHARD)
+            .unlockedBy("has_deepslate", has(Items.DEEPSLATE))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "sculk_sensor_shaped"));
+
+        // sculk_shrieker
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SCULK_SHRIEKER, 1)
+            .pattern("e e")
+            .pattern(" a ")
+            .pattern("ddd")
+            .define('d', Ingredient.of(Items.DEEPSLATE, Items.COBBLED_DEEPSLATE))
+            .define('e', Items.ECHO_SHARD)
+            .define('a', Items.AMETHYST_SHARD)
+            .unlockedBy("has_deepslate", has(Items.DEEPSLATE))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "sculk_shrieker_shaped"));
+
+        // sculk_catalyst
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SCULK_CATALYST, 1)
+            .pattern(" e ")
+            .pattern("aea")
+            .pattern("ddd")
+            .define('d', Ingredient.of(Items.DEEPSLATE, Items.COBBLED_DEEPSLATE))
+            .define('e', Items.ECHO_SHARD)
+            .define('a', Items.AMETHYST_SHARD)
+            .unlockedBy("has_deepslate", has(Items.DEEPSLATE))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "sculk_catalyst_shaped"));
+
+        // echo_shard_from_sculk
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ECHO_SHARD, 9)
+            .pattern("s")
+            .define('s', Items.SCULK)
+            .unlockedBy("has_sculk", has(Items.SCULK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "echo_shard_from_sculk_shaped"));
+
+        // ---- Esponja ----
+
+        // sponge
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SPONGE, 1)
+            .pattern("wpw")
+            .pattern("pbp")
+            .pattern("wpw")
+            .define('w', Items.YELLOW_WOOL)
+            .define('p', Items.PRISMARINE_SHARD)
+            .define('b', Items.BONE_MEAL)
+            .unlockedBy("has_yellow_wool", has(Items.YELLOW_WOOL))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "sponge_shaped"));
+
+        // nautilus_shell_heart
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.NAUTILUS_SHELL, 1)
+            .pattern("sbs")
+            .pattern("bhb")
+            .pattern("sbs")
+            .define('s', Items.TURTLE_SCUTE)
+            .define('b', Items.BONE_MEAL)
+            .define('h', Items.HEART_OF_THE_SEA)
+            .unlockedBy("has_turtle_scute", has(Items.TURTLE_SCUTE))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "nautilus_shell_heart_shaped"));
+
+        // nautilus_shell_prismarine
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.NAUTILUS_SHELL, 1)
+            .pattern("sbs")
+            .pattern("bhb")
+            .pattern("sbs")
+            .define('s', Items.TURTLE_SCUTE)
+            .define('b', Items.BONE_MEAL)
+            .define('h', Items.PRISMARINE)
+            .unlockedBy("has_turtle_scute", has(Items.TURTLE_SCUTE))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "nautilus_shell_prismarine_shaped"));
+
+        // ghast_tear
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.GHAST_TEAR, 1)
+            .pattern("igi")
+            .pattern("gfg")
+            .pattern("igi")
+            .define('i', Items.IRON_INGOT)
+            .define('g', Items.GUNPOWDER)
+            .define('f', Items.FIRE_CHARGE)
+            .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "ghast_tear_shaped"));
+
+        // grass_block
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.GRASS_BLOCK, 1)
+            .pattern("ab")
+            .define('a', Items.DIRT)
+            .define('b', Items.WHEAT_SEEDS)
+            .unlockedBy("has_dirt", has(Items.DIRT))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "grass_block_shaped"));
+
+        // mycelium
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MYCELIUM, 1)
+            .pattern("ab")
+            .define('a', Items.DIRT)
+            .define('b', Ingredient.of(Items.RED_MUSHROOM, Items.BROWN_MUSHROOM))
+            .unlockedBy("has_dirt", has(Items.DIRT))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "mycelium_shaped"));
+
+        // podzol
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PODZOL, 1)
+            .pattern("ab")
+            .define('a', Items.DIRT)
+            .define('b', Items.SPRUCE_LEAVES)
+            .unlockedBy("has_dirt", has(Items.DIRT))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "podzol_shaped"));
+
+        // sea_pickle
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SEA_PICKLE, 1)
+            .pattern("ktk")
+            .define('k', Items.KELP)
+            .define('t', Items.TORCH)
+            .unlockedBy("has_kelp", has(Items.KELP))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "sea_pickle_shaped"));
+
+        // lily_pad
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.LILY_PAD, 1)
+            .pattern("aa")
+            .pattern("aa")
+            .define('a', ItemTags.LEAVES)
+            .unlockedBy("has_leaves", has(ItemTags.LEAVES))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "lily_pad_shaped"));
+
+       // dragon_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.DRAGON_EGG, 1)
+            .pattern("ooo")
+            .pattern("ono")
+            .pattern("odo")
+            .define('o', Items.OBSIDIAN)
+            .define('n', Items.NETHER_STAR)
+            .define('d', Items.DRAGON_BREATH)
+            .unlockedBy("has_obsidian", has(Items.OBSIDIAN))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "dragon_egg_shaped"));
+
+        // flint_from_gravel
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.FLINT, 1)
+            .pattern("ggg")
+            .define('g', Items.GRAVEL)
+            .unlockedBy("has_gravel", has(Items.GRAVEL))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "flint_from_gravel_shaped"));
+
+        // sniffer_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SNIFFER_EGG, 1)
+            .pattern("msm")
+            .pattern("ses")
+            .pattern("msm")
+            .define('m', Items.MOSS_BLOCK)
+            .define('s', Ingredient.of(Items.SUSPICIOUS_SAND, Items.SAND))
+            .define('e', Items.EGG)
+            .unlockedBy("has_moss_block", has(Items.MOSS_BLOCK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "sniffer_egg_shaped"));
+
+        // torchflower_seeds
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.TORCHFLOWER_SEEDS, 1)
+            .pattern("ab")
+            .define('a', Items.WHEAT_SEEDS)
+            .define('b', Items.BLAZE_POWDER)
+            .unlockedBy("has_wheat_seeds", has(Items.WHEAT_SEEDS))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "torchflower_seeds_shaped"));
+
+        // pitcher_pod
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PITCHER_POD, 1)
+            .pattern("abc")
+            .define('a', Items.WHEAT_SEEDS)
+            .define('b', Items.CYAN_DYE)
+            .define('c', Items.BONE_MEAL)
+            .unlockedBy("has_wheat_seeds", has(Items.WHEAT_SEEDS))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "pitcher_pod_shaped"));
+
+        // chorus_flower
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.CHORUS_FLOWER, 1)
+            .pattern(" e ")
+            .pattern("ece")
+            .pattern(" e ")
+            .define('e', Items.END_STONE)
+            .define('c', Items.CHORUS_FRUIT)
+            .unlockedBy("has_end_stone", has(Items.END_STONE))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "chorus_flower_shaped"));
+
+        // dragon_head
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.DRAGON_HEAD, 1)
+            .pattern("oao")
+            .pattern("asa")
+            .pattern("oao")
+            .define('o', Items.OBSIDIAN)
+            .define('a', Items.DRAGON_BREATH)
+            .define('s', Items.WITHER_SKELETON_SKULL)
+            .unlockedBy("has_obsidian", has(Items.OBSIDIAN))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "dragon_head_shaped"));
+
+        // suspicious_sand_desert_pyramid
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, new ItemStack(Items.SUSPICIOUS_SAND.builtInRegistryHolder(), 1, DataComponentPatch.builder()
+                .set(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY.update(nbt -> {
+                    nbt.putString("id", "minecraft:brushable_block");
+                    nbt.putString("LootTable", "minecraft:archaeology/desert_pyramid");
+                }))
+                .build()))
+            .pattern("ab")
+            .define('a', Items.SAND)
+            .define('b', Items.CHISELED_SANDSTONE)
+            .unlockedBy("has_sand", has(Items.SAND))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "suspicious_sand_desert_pyramid_shaped"));
+
+        // suspicious_sand_desert_well
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, new ItemStack(Items.SUSPICIOUS_SAND.builtInRegistryHolder(), 1, DataComponentPatch.builder()
+                .set(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY.update(nbt -> {
+                    nbt.putString("id", "minecraft:brushable_block");
+                    nbt.putString("LootTable", "minecraft:archaeology/desert_well");
+                }))
+                .build()))
+            .pattern("ab")
+            .define('a', Items.SAND)
+            .define('b', Items.CACTUS)
+            .unlockedBy("has_sand", has(Items.SAND))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "suspicious_sand_desert_well_shaped"));
+
+        // suspicious_sand_ocean_ruin_warm
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, new ItemStack(Items.SUSPICIOUS_SAND.builtInRegistryHolder(), 1, DataComponentPatch.builder()
+                .set(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY.update(nbt -> {
+                    nbt.putString("id", "minecraft:brushable_block");
+                    nbt.putString("LootTable", "minecraft:archaeology/ocean_ruin_warm");
+                }))
+                .build()))
+            .pattern("ab")
+            .define('a', Items.SAND)
+            .define('b', Items.SEA_PICKLE)
+            .unlockedBy("has_sand", has(Items.SAND))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "suspicious_sand_ocean_ruin_warm_shaped"));
+
+        // suspicious_gravel_ocean_ruin_cold
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, new ItemStack(Items.SUSPICIOUS_GRAVEL.builtInRegistryHolder(), 1, DataComponentPatch.builder()
+                .set(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY.update(nbt -> {
+                    nbt.putString("id", "minecraft:brushable_block");
+                    nbt.putString("LootTable", "minecraft:archaeology/ocean_ruin_cold");
+                }))
+                .build()))
+            .pattern("ab")
+            .define('a', Items.GRAVEL)
+            .define('b', Items.KELP)
+            .unlockedBy("has_gravel", has(Items.GRAVEL))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "suspicious_gravel_ocean_ruin_cold_shaped"));
+
+        // suspicious_gravel_trail_ruins_common
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, new ItemStack(Items.SUSPICIOUS_GRAVEL.builtInRegistryHolder(), 1, DataComponentPatch.builder()
+                .set(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY.update(nbt -> {
+                    nbt.putString("id", "minecraft:brushable_block");
+                    nbt.putString("LootTable", "minecraft:archaeology/trail_ruins_common");
+                }))
+                .build()))
+            .pattern("ab")
+            .define('a', Items.GRAVEL)
+            .define('b', Items.TERRACOTTA)
+            .unlockedBy("has_gravel", has(Items.GRAVEL))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "suspicious_gravel_trail_ruins_common_shaped"));
+
+        // suspicious_gravel_trail_ruins_rare
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, new ItemStack(Items.SUSPICIOUS_GRAVEL.builtInRegistryHolder(), 1, DataComponentPatch.builder()
+                .set(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY.update(nbt -> {
+                    nbt.putString("id", "minecraft:brushable_block");
+                    nbt.putString("LootTable", "minecraft:archaeology/trail_ruins_rare");
+                }))
+                .build()))
+            .pattern("ab")
+            .define('a', Items.GRAVEL)
+            .define('b', Items.EMERALD)
+            .unlockedBy("has_gravel", has(Items.GRAVEL))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "suspicious_gravel_trail_ruins_rare_shaped"));
+
+        // angler_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ANGLER_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.FISHING_ROD)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "angler_pottery_sherd_shaped"));
+
+        // archer_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ARCHER_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.BOW)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "archer_pottery_sherd_shaped"));
+
+        // arms_up_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ARMS_UP_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.ARMOR_STAND)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "arms_up_pottery_sherd_shaped"));
+
+        // blade_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.BLADE_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.IRON_SWORD)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "blade_pottery_sherd_shaped"));
+
+        // brewer_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.BREWER_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.GLASS_BOTTLE)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "brewer_pottery_sherd_shaped"));
+
+        // burn_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.BURN_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.FIRE_CHARGE)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "burn_pottery_sherd_shaped"));
+
+        // danger_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.DANGER_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.TNT)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "danger_pottery_sherd_shaped"));
+
+        // explorer_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.EXPLORER_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.MAP)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "explorer_pottery_sherd_shaped"));
+
+        // friend_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.FRIEND_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.EMERALD)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "friend_pottery_sherd_shaped"));
+
+        // heart_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.HEART_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.POPPY)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "heart_pottery_sherd_shaped"));
+
+        // heartbreak_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.HEARTBREAK_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.DEAD_BUSH)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "heartbreak_pottery_sherd_shaped"));
+
+        // howl_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.HOWL_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.BONE)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "howl_pottery_sherd_shaped"));
+
+        // miner_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MINER_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.IRON_PICKAXE)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "miner_pottery_sherd_shaped"));
+
+        // mourner_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MOURNER_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.LILY_OF_THE_VALLEY)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "mourner_pottery_sherd_shaped"));
+
+        // plenty_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PLENTY_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.CHEST)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "plenty_pottery_sherd_shaped"));
+
+        // prize_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PRIZE_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.DIAMOND)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "prize_pottery_sherd_shaped"));
+
+        // sheaf_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SHEAF_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.WHEAT)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "sheaf_pottery_sherd_shaped"));
+
+        // shelter_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SHELTER_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.OAK_SAPLING)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "shelter_pottery_sherd_shaped"));
+
+        // skull_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SKULL_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.BONE_BLOCK)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "skull_pottery_sherd_shaped"));
+
+        // snort_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SNORT_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.MOSS_BLOCK)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "snort_pottery_sherd_shaped"));
+
+        // flow_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.FLOW_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.BREEZE_ROD)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "flow_pottery_sherd_shaped"));
+
+        // guster_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.GUSTER_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.WIND_CHARGE)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "guster_pottery_sherd_shaped"));
+
+        // scrape_pottery_sherd
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SCRAPE_POTTERY_SHERD, 1)
+            .pattern("l")
+            .pattern("t")
+            .define('l', Items.BRICK)
+            .define('t', Items.IRON_AXE)
+            .unlockedBy("has_brick", has(Items.BRICK))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "scrape_pottery_sherd_shaped"));
+
+        // ---- Huevos generadores: estrella del Nether + 4 huevos + 4 drops del mob ----
+
+        // zombie_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ZOMBIE_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.ROTTEN_FLESH)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "zombie_spawn_egg_shaped"));
+
+        // drowned_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.DROWNED_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.COPPER_INGOT)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "drowned_spawn_egg_shaped"));
+
+        // skeleton_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SKELETON_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.BONE)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "skeleton_spawn_egg_shaped"));
+
+        // wither_skeleton_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.WITHER_SKELETON_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.WITHER_SKELETON_SKULL)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "wither_skeleton_spawn_egg_shaped"));
+
+        // creeper_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.CREEPER_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.GUNPOWDER)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "creeper_spawn_egg_shaped"));
+
+        // spider_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SPIDER_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.SPIDER_EYE)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "spider_spawn_egg_shaped"));
+
+        // enderman_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ENDERMAN_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.ENDER_PEARL)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "enderman_spawn_egg_shaped"));
+
+        // blaze_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.BLAZE_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.BLAZE_ROD)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "blaze_spawn_egg_shaped"));
+
+        // ghast_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.GHAST_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.GHAST_TEAR)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "ghast_spawn_egg_shaped"));
+
+        // slime_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SLIME_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.SLIME_BALL)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "slime_spawn_egg_shaped"));
+
+        // magma_cube_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MAGMA_CUBE_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.MAGMA_CREAM)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "magma_cube_spawn_egg_shaped"));
+
+        // zombified_piglin_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ZOMBIFIED_PIGLIN_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.GOLD_NUGGET)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "zombified_piglin_spawn_egg_shaped"));
+
+        // piglin_brute_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PIGLIN_BRUTE_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.GOLDEN_AXE)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "piglin_brute_spawn_egg_shaped"));
+
+        // witch_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.WITCH_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.REDSTONE)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "witch_spawn_egg_shaped"));
+
+        // vindicator_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.VINDICATOR_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.IRON_AXE)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "vindicator_spawn_egg_shaped"));
+
+        // pillager_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PILLAGER_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.CROSSBOW)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "pillager_spawn_egg_shaped"));
+
+        // evoker_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.EVOKER_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.TOTEM_OF_UNDYING)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "evoker_spawn_egg_shaped"));
+
+        // ravager_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.RAVAGER_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.SADDLE)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "ravager_spawn_egg_shaped"));
+
+        // phantom_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PHANTOM_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.PHANTOM_MEMBRANE)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "phantom_spawn_egg_shaped"));
+
+        // shulker_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SHULKER_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.SHULKER_SHELL)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "shulker_spawn_egg_shaped"));
+
+        // guardian_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.GUARDIAN_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.PRISMARINE_SHARD)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "guardian_spawn_egg_shaped"));
+
+        // elder_guardian_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ELDER_GUARDIAN_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.WET_SPONGE)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "elder_guardian_spawn_egg_shaped"));
+
+        // warden_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.WARDEN_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.SCULK_CATALYST)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "warden_spawn_egg_shaped"));
+
+        // wither_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.WITHER_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.NETHER_STAR)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "wither_spawn_egg_shaped"));
+
+        // ender_dragon_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ENDER_DRAGON_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.DRAGON_BREATH)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "ender_dragon_spawn_egg_shaped"));
+
+        // cow_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.COW_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.BEEF)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "cow_spawn_egg_shaped"));
+
+        // mooshroom_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MOOSHROOM_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.RED_MUSHROOM)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "mooshroom_spawn_egg_shaped"));
+
+        // pig_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PIG_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.PORKCHOP)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "pig_spawn_egg_shaped"));
+
+        // sheep_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SHEEP_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', ItemTags.WOOL)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "sheep_spawn_egg_shaped"));
+
+        // chicken_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.CHICKEN_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.FEATHER)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "chicken_spawn_egg_shaped"));
+
+        // rabbit_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.RABBIT_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.RABBIT_FOOT)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "rabbit_spawn_egg_shaped"));
+
+        // squid_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SQUID_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.INK_SAC)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "squid_spawn_egg_shaped"));
+
+        // glow_squid_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.GLOW_SQUID_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.GLOW_INK_SAC)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "glow_squid_spawn_egg_shaped"));
+
+        // cod_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.COD_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.COD)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "cod_spawn_egg_shaped"));
+
+        // salmon_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SALMON_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.SALMON)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "salmon_spawn_egg_shaped"));
+
+        // pufferfish_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PUFFERFISH_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.PUFFERFISH)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "pufferfish_spawn_egg_shaped"));
+
+        // tropical_fish_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.TROPICAL_FISH_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.TROPICAL_FISH)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "tropical_fish_spawn_egg_shaped"));
+
+        // turtle_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.TURTLE_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.SEAGRASS)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "turtle_spawn_egg_shaped"));
+
+        // bee_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.BEE_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.HONEYCOMB)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "bee_spawn_egg_shaped"));
+
+        // panda_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PANDA_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.BAMBOO)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "panda_spawn_egg_shaped"));
+
+        // goat_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.GOAT_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.GOAT_HORN)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "goat_spawn_egg_shaped"));
+
+        // sniffer_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SNIFFER_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.TORCHFLOWER_SEEDS)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "sniffer_spawn_egg_shaped"));
+
+        // iron_golem_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.IRON_GOLEM_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.IRON_INGOT)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "iron_golem_spawn_egg_shaped"));
+
+        // snow_golem_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.SNOW_GOLEM_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.SNOWBALL)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "snow_golem_spawn_egg_shaped"));
+
+        // breeze_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.BREEZE_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.BREEZE_ROD)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "breeze_spawn_egg_shaped"));
+
+        // armadillo_spawn_egg
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ARMADILLO_SPAWN_EGG, 1)
+            .pattern("hdh")
+            .pattern("dnd")
+            .pattern("hdh")
+            .define('n', Items.NETHER_STAR)
+            .define('h', Items.EGG)
+            .define('d', Items.ARMADILLO_SCUTE)
+            .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "armadillo_spawn_egg_shaped"));
+
+        // ---- Discos de musica: diamantes arriba, eco al centro, tintes a los lados, obsidiana abajo ----
+
+        // music_disc_13
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_13, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.YELLOW_DYE)
+            .define('b', Items.YELLOW_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_13_shaped"));
+
+        // music_disc_cat
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_CAT, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.GREEN_DYE)
+            .define('b', Items.GREEN_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_cat_shaped"));
+
+        // music_disc_blocks
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_BLOCKS, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.ORANGE_DYE)
+            .define('b', Items.ORANGE_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_blocks_shaped"));
+
+        // music_disc_chirp
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_CHIRP, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.RED_DYE)
+            .define('b', Items.RED_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_chirp_shaped"));
+
+        // music_disc_far
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_FAR, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.LIME_DYE)
+            .define('b', Items.LIME_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_far_shaped"));
+
+        // music_disc_mall
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_MALL, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.PURPLE_DYE)
+            .define('b', Items.PURPLE_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_mall_shaped"));
+
+        // music_disc_mellohi
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_MELLOHI, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.MAGENTA_DYE)
+            .define('b', Items.MAGENTA_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_mellohi_shaped"));
+
+        // music_disc_stal
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_STAL, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.BLACK_DYE)
+            .define('b', Items.BLACK_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_stal_shaped"));
+
+        // music_disc_strad
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_STRAD, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.WHITE_DYE)
+            .define('b', Items.WHITE_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_strad_shaped"));
+
+        // music_disc_ward
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_WARD, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.CYAN_DYE)
+            .define('b', Items.CYAN_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_ward_shaped"));
+
+        // music_disc_11
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_11, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.GRAY_DYE)
+            .define('b', Items.GRAY_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_11_shaped"));
+
+        // music_disc_wait
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_WAIT, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.LIGHT_BLUE_DYE)
+            .define('b', Items.LIGHT_BLUE_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_wait_shaped"));
+
+        // music_disc_pigstep
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_PIGSTEP, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.PINK_DYE)
+            .define('b', Items.PINK_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_pigstep_shaped"));
+
+        // music_disc_otherside
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_OTHERSIDE, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.BLUE_DYE)
+            .define('b', Items.BLUE_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_otherside_shaped"));
+
+        // music_disc_relic
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_RELIC, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.BROWN_DYE)
+            .define('b', Items.BROWN_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_relic_shaped"));
+
+        // music_disc_creator
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_CREATOR, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.LIGHT_GRAY_DYE)
+            .define('b', Items.LIGHT_GRAY_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_creator_shaped"));
+
+        // music_disc_creator_music_box
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_CREATOR_MUSIC_BOX, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.LIGHT_GRAY_DYE)
+            .define('b', Items.ORANGE_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_creator_music_box_shaped"));
+
+        // music_disc_precipice
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MUSIC_DISC_PRECIPICE, 1)
+            .pattern("ddd")
+            .pattern("aeb")
+            .pattern("ooo")
+            .define('e', Items.ECHO_SHARD)
+            .define('d', Items.DIAMOND)
+            .define('a', Items.CYAN_DYE)
+            .define('b', Items.ORANGE_DYE)
+            .define('o', Items.OBSIDIAN)
+            .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+            .save(recipeOutput, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "music_disc_precipice_shaped"));
+
+  }
 }

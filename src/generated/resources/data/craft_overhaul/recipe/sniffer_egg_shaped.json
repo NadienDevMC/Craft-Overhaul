@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "e": {
+      "item": "minecraft:egg"
+    },
+    "m": {
+      "item": "minecraft:moss_block"
+    },
+    "s": [
+      {
+        "item": "minecraft:suspicious_sand"
+      },
+      {
+        "item": "minecraft:sand"
+      }
+    ]
+  },
+  "pattern": [
+    "msm",
+    "ses",
+    "msm"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:sniffer_egg"
+  }
+}

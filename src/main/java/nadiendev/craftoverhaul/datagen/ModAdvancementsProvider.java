@@ -1,11 +1,19 @@
 package nadiendev.craftoverhaul.datagen;
 
+import net.minecraft.advancements.critereon.PlayerPredicate;
+import net.minecraft.world.entity.EntityType;
 import nadiendev.craftoverhaul.CraftOverhaulMod;
 
 //imports mc
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
+import net.minecraft.advancements.critereon.PickedUpItemTrigger;
+import net.minecraft.advancements.critereon.DistancePredicate;
+import net.minecraft.advancements.critereon.MinMaxBounds;
+import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.advancements.CriteriaTriggers;
+import java.util.Optional;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.PlayerTrigger;
 import net.minecraft.core.HolderLookup;
@@ -67,14 +75,32 @@ public class ModAdvancementsProvider implements AdvancementProvider.AdvancementG
         Component.translatable("advancement.craftoverhaul.diamante_para_ti.description"),
         null,
         AdvancementType.TASK,
-        true,  // showToast
+        false,  // showToast
         true,  // announceChat
         false  // hidden
     )
-    .addCriterion("threw_diamond", InventoryChangeTrigger.TriggerInstance.hasItems(
-        ItemPredicate.Builder.item().of(Items.DIAMOND).build()
-    ))
+                    .addCriterion("threw_diamond", CriteriaTriggers.THROWN_ITEM_PICKED_UP_BY_ENTITY.createCriterion(
+                            new PickedUpItemTrigger.TriggerInstance(
+                                    Optional.empty(),
+                                    Optional.of(ItemPredicate.Builder.item().of(Items.DIAMOND).build()),
+                                    Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity()
+                                            .distance(DistancePredicate.absolute(MinMaxBounds.Doubles.atLeast(0.001))))))))
     .save(saver, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "diamante_para_ti").toString());
+
+        // Vendo carros y camionetas: mirar por primera vez al vendedor ambulante
+        Advancement.Builder.advancement()
+            .parent(rootAdvancement)
+            .display(Items.MINECART,
+                    Component.translatable("advancement.craftoverhaul.vendo_carros.title"),
+                    Component.translatable("advancement.craftoverhaul.vendo_carros.description"),
+                    null,
+                    AdvancementType.TASK, true, true, false)
+            .addCriterion("saw_wandering_trader", CriteriaTriggers.TICK.createCriterion(new PlayerTrigger.TriggerInstance(
+                            Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity()
+                                    .subPredicate(PlayerPredicate.Builder.player()
+                                            .setLookingAt(EntityPredicate.Builder.entity().of(EntityType.WANDERING_TRADER))
+                                            .build()))))))
+            .save(saver, ResourceLocation.fromNamespaceAndPath(CraftOverhaulMod.MODID, "vendo_carros").toString());
         
 
 

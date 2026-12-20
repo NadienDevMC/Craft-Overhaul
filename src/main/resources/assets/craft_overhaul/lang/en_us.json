@@ -2,7 +2,9 @@
   "advancement.craftoverhaul.a_laburar.title": "Let's get to work",
   "advancement.craftoverhaul.a_laburar.description": "Work We",
   "advancement.craftoverhaul.diamante_para_ti.title": "Diamondo For You",
-  "advancement.craftoverhaul.diamante_para_ti.description": "Throw a diamond to another player",
+  "advancement.craftoverhaul.diamante_para_ti.description": "Throw a diamond to another player or a mob",
+  "advancement.craftoverhaul.vendo_carros.title": "Selling Cars and Trucks",
+  "advancement.craftoverhaul.vendo_carros.description": "See a Wandering Trader for the first time",
   "advancement.craftoverhaul.six_seven.title": "Six Seven",
   "advancement.craftoverhaul.six_seven.description": "six seven six seven",
    "advancement.craftoverhaul.alto_asado.title": "Big BBQ",
@@ -16,5 +18,7 @@
   "advancement.craftoverhaul.preston.title": "Preston",
   "advancement.craftoverhaul.preston.description": "Obtain redstone",
   "advancement.craftoverhaul.espanolito.title": "Spanish Gold",
-  "advancement.craftoverhaul.espanolito.description": "Obtain gold ingots"
+  "advancement.craftoverhaul.espanolito.description": "Obtain gold ingots",
+  "advancements.trabajo.title": "Let's get to work",
+  "advancements.trabajo.description": "Work We"
 }

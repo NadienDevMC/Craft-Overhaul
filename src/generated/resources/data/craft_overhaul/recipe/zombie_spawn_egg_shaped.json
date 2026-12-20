@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "h": {
+      "item": "minecraft:egg"
+    },
+    "n": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "pattern": [
+    "hdh",
+    "dnd",
+    "hdh"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:zombie_spawn_egg"
+  }
+}

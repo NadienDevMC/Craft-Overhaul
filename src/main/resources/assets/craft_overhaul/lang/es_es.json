@@ -2,7 +2,9 @@
   "advancement.craftoverhaul.a_laburar.title": "A Laburar -_-",
   "advancement.craftoverhaul.a_laburar.description": "Labura We",
   "advancement.craftoverhaul.diamante_para_ti.title": "Diamante para ti",
-  "advancement.craftoverhaul.diamante_para_ti.description": "Tírale un diamante a otro jugador",
+  "advancement.craftoverhaul.diamante_para_ti.description": "Tírale un diamante a otro jugador o a un mob",
+  "advancement.craftoverhaul.vendo_carros.title": "Vendo carros y camionetas",
+  "advancement.craftoverhaul.vendo_carros.description": "Ve por primera vez a un vendedor ambulante",
   "advancement.craftoverhaul.six_seven.title": "Six Seven",
   "advancement.craftoverhaul.six_seven.description": "six seven six seven",
   "advancement.craftoverhaul.alto_asado.title": "Alto asado",
@@ -16,5 +18,7 @@
   "advancement.craftoverhaul.preston.title": "Preston",
   "advancement.craftoverhaul.preston.description": "Consigue redstone",
   "advancement.craftoverhaul.espanolito.title": "Oro españolito",
-  "advancement.craftoverhaul.espanolito.description": "Consigue lingotes de oro"
+  "advancement.craftoverhaul.espanolito.description": "Consigue lingotes de oro",
+  "advancements.trabajo.title": "A Laburar -_-",
+  "advancements.trabajo.description": "Labura We"
 }

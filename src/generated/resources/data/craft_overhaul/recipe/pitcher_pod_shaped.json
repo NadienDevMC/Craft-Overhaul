@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:wheat_seeds"
+    },
+    "b": {
+      "item": "minecraft:cyan_dye"
+    },
+    "c": {
+      "item": "minecraft:bone_meal"
+    }
+  },
+  "pattern": [
+    "abc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:pitcher_pod"
+  }
+}

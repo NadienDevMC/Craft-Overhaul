@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:dragon_breath"
+    },
+    "o": {
+      "item": "minecraft:obsidian"
+    },
+    "s": {
+      "item": "minecraft:wither_skeleton_skull"
+    }
+  },
+  "pattern": [
+    "oao",
+    "asa",
+    "oao"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:dragon_head"
+  }
+}

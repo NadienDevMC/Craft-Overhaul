@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "minecraft:bone_meal"
+    },
+    "h": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "s": {
+      "item": "minecraft:turtle_scute"
+    }
+  },
+  "pattern": [
+    "sbs",
+    "bhb",
+    "sbs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:nautilus_shell"
+  }
+}

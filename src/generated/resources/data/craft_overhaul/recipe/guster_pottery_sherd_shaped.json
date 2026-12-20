@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "l": {
+      "item": "minecraft:brick"
+    },
+    "t": {
+      "item": "minecraft:wind_charge"
+    }
+  },
+  "pattern": [
+    "l",
+    "t"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:guster_pottery_sherd"
+  }
+}
