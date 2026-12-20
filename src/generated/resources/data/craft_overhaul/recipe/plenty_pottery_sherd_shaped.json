@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "l": "minecraft:brick",
+    "t": "minecraft:chest"
+  },
+  "pattern": [
+    "l",
+    "t"
+  ],
+  "result": {
+    "id": "minecraft:plenty_pottery_sherd"
+  }
+}

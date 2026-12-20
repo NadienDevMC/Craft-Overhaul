@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "minecraft:sand",
+    "b": "minecraft:chiseled_sandstone"
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "components": {
+      "minecraft:block_entity_data": {
+        "LootTable": "minecraft:archaeology/desert_pyramid",
+        "id": "minecraft:brushable_block"
+      }
+    },
+    "id": "minecraft:suspicious_sand"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "k": "minecraft:kelp",
+    "t": "minecraft:torch"
+  },
+  "pattern": [
+    "ktk"
+  ],
+  "result": {
+    "id": "minecraft:sea_pickle"
+  }
+}

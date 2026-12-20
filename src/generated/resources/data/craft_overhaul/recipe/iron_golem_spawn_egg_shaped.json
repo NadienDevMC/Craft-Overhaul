@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": "minecraft:iron_ingot",
+    "h": "minecraft:egg",
+    "n": "minecraft:nether_star"
+  },
+  "pattern": [
+    "hdh",
+    "dnd",
+    "hdh"
+  ],
+  "result": {
+    "id": "minecraft:iron_golem_spawn_egg"
+  }
+}

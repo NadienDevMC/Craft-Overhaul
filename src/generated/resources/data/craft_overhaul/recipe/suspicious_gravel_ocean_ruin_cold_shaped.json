@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "minecraft:gravel",
+    "b": "minecraft:kelp"
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "components": {
+      "minecraft:block_entity_data": {
+        "LootTable": "minecraft:archaeology/ocean_ruin_cold",
+        "id": "minecraft:brushable_block"
+      }
+    },
+    "id": "minecraft:suspicious_gravel"
+  }
+}

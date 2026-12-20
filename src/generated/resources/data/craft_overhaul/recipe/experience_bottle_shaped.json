@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "minecraft:glass_bottle",
+    "b": "minecraft:glowstone_dust",
+    "c": "minecraft:lapis_lazuli"
+  },
+  "pattern": [
+    "abc"
+  ],
+  "result": {
+    "id": "minecraft:experience_bottle"
+  }
+}

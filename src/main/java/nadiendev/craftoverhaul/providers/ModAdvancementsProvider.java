@@ -1,10 +1,20 @@
 package nadiendev.craftoverhaul.providers;
 
+import net.minecraft.advancements.criterion.PlayerPredicate;
+import net.minecraft.world.entity.EntityType;
 import nadiendev.craftoverhaul.CraftOverhaulMod;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
+import net.minecraft.advancements.criterion.PickedUpItemTrigger;
+import net.minecraft.advancements.criterion.DistancePredicate;
+import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.advancements.criterion.MinMaxBounds;
+import net.minecraft.advancements.criterion.EntityPredicate;
+import net.minecraft.advancements.CriteriaTriggers;
+import java.util.Optional;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.advancements.criterion.InventoryChangeTrigger;
 import net.minecraft.advancements.criterion.PlayerTrigger;
 import net.minecraft.core.HolderLookup;
@@ -35,7 +45,7 @@ public class ModAdvancementsProvider extends AdvancementProvider {
                     .display(Items.BEDROCK,
                             Component.translatable("advancement.craftoverhaul.six_seven.title"),
                             Component.translatable("advancement.craftoverhaul.six_seven.description"),
-                            Identifier.parse("minecraft:gui/advancements/backgrounds/stone"),
+                            Identifier.parse("minecraft:textures/gui/advancements/backgrounds/stone.png"),
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("tick", PlayerTrigger.TriggerInstance.tick())
                     .save(saver, Identifier.fromNamespaceAndPath(CraftOverhaulMod.MODID, "six_seven"));
@@ -54,9 +64,30 @@ public class ModAdvancementsProvider extends AdvancementProvider {
                             Component.translatable("advancement.craftoverhaul.diamante_para_ti.title"),
                             Component.translatable("advancement.craftoverhaul.diamante_para_ti.description"),
                             null, AdvancementType.TASK, true, true, false)
-                    .addCriterion("threw_diamond",
-                            InventoryChangeTrigger.TriggerInstance.hasItems(Items.DIAMOND))
+                    // Como en 1.7.10: lo recoge otro jugador o un mob.
+                    // La distancia minima excluye recogerlo uno mismo.
+                    .addCriterion("threw_diamond", CriteriaTriggers.THROWN_ITEM_PICKED_UP_BY_ENTITY.createCriterion(
+                            new PickedUpItemTrigger.TriggerInstance(
+                                    Optional.empty(),
+                                    Optional.of(ItemPredicate.Builder.item().of(registries.lookupOrThrow(Registries.ITEM), Items.DIAMOND).build()),
+                                    Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity()
+                                            .distance(DistancePredicate.absolute(MinMaxBounds.Doubles.atLeast(0.001))))))))
                     .save(saver, Identifier.fromNamespaceAndPath(CraftOverhaulMod.MODID, "diamante_para_ti"));
+
+        // Vendo carros y camionetas: mirar por primera vez al vendedor ambulante
+        Advancement.Builder.advancement()
+            .parent(root)
+            .display(Items.MINECART,
+                    Component.translatable("advancement.craftoverhaul.vendo_carros.title"),
+                    Component.translatable("advancement.craftoverhaul.vendo_carros.description"),
+                    null,
+                    AdvancementType.TASK, true, true, false)
+            .addCriterion("saw_wandering_trader", CriteriaTriggers.TICK.createCriterion(new PlayerTrigger.TriggerInstance(
+                            Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity()
+                                    .subPredicate(PlayerPredicate.Builder.player()
+                                            .setLookingAt(EntityPredicate.Builder.entity().of(registries.lookupOrThrow(Registries.ENTITY_TYPE), EntityType.WANDERING_TRADER))
+                                            .build()))))))
+            .save(saver, Identifier.fromNamespaceAndPath(CraftOverhaulMod.MODID, "vendo_carros"));
 
             Advancement.Builder.advancement().parent(root)
                     .display(Items.CAMPFIRE,
