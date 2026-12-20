@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "d": "minecraft:bamboo",
+    "h": "minecraft:egg",
+    "n": "minecraft:nether_star"
+  },
+  "pattern": [
+    "hdh",
+    "dnd",
+    "hdh"
+  ],
+  "result": {
+    "id": "minecraft:panda_spawn_egg"
+  }
+}

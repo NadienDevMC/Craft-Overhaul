@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "l": "minecraft:brick",
+    "t": "minecraft:dead_bush"
+  },
+  "pattern": [
+    "l",
+    "t"
+  ],
+  "result": {
+    "id": "minecraft:heartbreak_pottery_sherd"
+  }
+}

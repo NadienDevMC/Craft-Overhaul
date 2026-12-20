@@ -1,0 +1,38 @@
+{
+  "parent": "craft_overhaul:six_seven",
+  "criteria": {
+    "saw_wandering_trader": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "minecraft:wandering_trader"
+              }
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.craftoverhaul.vendo_carros.description"
+    },
+    "icon": {
+      "id": "minecraft:minecart"
+    },
+    "title": {
+      "translate": "advancement.craftoverhaul.vendo_carros.title"
+    }
+  },
+  "requirements": [
+    [
+      "saw_wandering_trader"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

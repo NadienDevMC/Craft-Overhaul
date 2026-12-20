@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "b": "minecraft:bone_meal",
+    "p": "minecraft:prismarine_shard",
+    "w": "minecraft:yellow_wool"
+  },
+  "pattern": [
+    "wpw",
+    "pbp",
+    "wpw"
+  ],
+  "result": {
+    "id": "minecraft:sponge"
+  }
+}

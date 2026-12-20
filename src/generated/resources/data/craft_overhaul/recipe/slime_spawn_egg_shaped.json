@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "d": "minecraft:slime_ball",
+    "h": "minecraft:egg",
+    "n": "minecraft:nether_star"
+  },
+  "pattern": [
+    "hdh",
+    "dnd",
+    "hdh"
+  ],
+  "result": {
+    "id": "minecraft:slime_spawn_egg"
+  }
+}

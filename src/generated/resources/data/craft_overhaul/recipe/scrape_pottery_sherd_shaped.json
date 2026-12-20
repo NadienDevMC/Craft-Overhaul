@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "l": "minecraft:brick",
+    "t": "minecraft:iron_axe"
+  },
+  "pattern": [
+    "l",
+    "t"
+  ],
+  "result": {
+    "id": "minecraft:scrape_pottery_sherd"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "a": "minecraft:sand",
+    "b": "minecraft:sea_pickle"
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "components": {
+      "minecraft:block_entity_data": {
+        "LootTable": "minecraft:archaeology/ocean_ruin_warm",
+        "id": "minecraft:brushable_block"
+      }
+    },
+    "id": "minecraft:suspicious_sand"
+  }
+}

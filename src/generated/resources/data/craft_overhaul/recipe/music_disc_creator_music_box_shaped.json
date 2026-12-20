@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "a": "minecraft:light_gray_dye",
+    "b": "minecraft:orange_dye",
+    "d": "minecraft:diamond",
+    "e": "minecraft:echo_shard",
+    "o": "minecraft:obsidian"
+  },
+  "pattern": [
+    "ddd",
+    "aeb",
+    "ooo"
+  ],
+  "result": {
+    "id": "minecraft:music_disc_creator_music_box"
+  }
+}

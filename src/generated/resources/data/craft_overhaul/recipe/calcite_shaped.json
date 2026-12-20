@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "a": "minecraft:diorite",
+    "b": "minecraft:amethyst_shard"
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "id": "minecraft:calcite"
+  }
+}

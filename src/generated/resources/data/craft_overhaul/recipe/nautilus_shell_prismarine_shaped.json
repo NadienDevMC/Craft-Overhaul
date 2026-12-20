@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "b": "minecraft:bone_meal",
+    "h": "minecraft:prismarine",
+    "s": "minecraft:turtle_scute"
+  },
+  "pattern": [
+    "sbs",
+    "bhb",
+    "sbs"
+  ],
+  "result": {
+    "id": "minecraft:nautilus_shell"
+  }
+}

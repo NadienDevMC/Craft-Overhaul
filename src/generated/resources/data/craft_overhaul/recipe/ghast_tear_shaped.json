@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "f": "minecraft:fire_charge",
+    "g": "minecraft:gunpowder",
+    "i": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "igi",
+    "gfg",
+    "igi"
+  ],
+  "result": {
+    "id": "minecraft:ghast_tear"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "a": "minecraft:dirt",
+    "b": "minecraft:spruce_leaves"
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "id": "minecraft:podzol"
+  }
+}
