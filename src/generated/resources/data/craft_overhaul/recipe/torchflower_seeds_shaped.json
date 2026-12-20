@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "a": "minecraft:wheat_seeds",
+    "b": "minecraft:blaze_powder"
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "id": "minecraft:torchflower_seeds"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "d": "minecraft:red_mushroom",
+    "h": "minecraft:egg",
+    "n": "minecraft:nether_star"
+  },
+  "pattern": [
+    "hdh",
+    "dnd",
+    "hdh"
+  ],
+  "result": {
+    "id": "minecraft:mooshroom_spawn_egg"
+  }
+}

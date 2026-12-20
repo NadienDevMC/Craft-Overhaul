@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "c": "minecraft:chorus_fruit",
+    "e": "minecraft:end_stone"
+  },
+  "pattern": [
+    " e ",
+    "ece",
+    " e "
+  ],
+  "result": {
+    "id": "minecraft:chorus_flower"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "a": "minecraft:amethyst_shard",
+    "d": [
+      "minecraft:deepslate",
+      "minecraft:cobbled_deepslate"
+    ],
+    "e": "minecraft:echo_shard"
+  },
+  "pattern": [
+    "a a",
+    " e ",
+    "ddd"
+  ],
+  "result": {
+    "id": "minecraft:sculk_sensor"
+  }
+}

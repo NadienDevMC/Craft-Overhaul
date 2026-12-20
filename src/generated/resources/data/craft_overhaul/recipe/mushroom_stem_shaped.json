@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "m": "minecraft:brown_mushroom",
+    "r": "minecraft:red_mushroom"
+  },
+  "pattern": [
+    "rm",
+    "mr"
+  ],
+  "result": {
+    "id": "minecraft:mushroom_stem"
+  }
+}

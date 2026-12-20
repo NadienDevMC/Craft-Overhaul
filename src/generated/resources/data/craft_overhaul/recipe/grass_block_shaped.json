@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "a": "minecraft:dirt",
+    "b": "minecraft:wheat_seeds"
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "id": "minecraft:grass_block"
+  }
+}
