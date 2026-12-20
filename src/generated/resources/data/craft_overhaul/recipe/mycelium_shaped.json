@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "minecraft:dirt",
+    "b": [
+      "minecraft:red_mushroom",
+      "minecraft:brown_mushroom"
+    ]
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:mycelium"
+  }
+}

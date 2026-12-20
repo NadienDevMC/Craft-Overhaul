@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": "minecraft:salmon",
+    "h": "minecraft:egg",
+    "n": "minecraft:nether_star"
+  },
+  "pattern": [
+    "hdh",
+    "dnd",
+    "hdh"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:salmon_spawn_egg"
+  }
+}

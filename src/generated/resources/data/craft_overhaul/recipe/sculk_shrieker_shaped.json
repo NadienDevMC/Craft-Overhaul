@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "minecraft:amethyst_shard",
+    "d": [
+      "minecraft:deepslate",
+      "minecraft:cobbled_deepslate"
+    ],
+    "e": "minecraft:echo_shard"
+  },
+  "pattern": [
+    "e e",
+    " a ",
+    "ddd"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:sculk_shrieker"
+  }
+}

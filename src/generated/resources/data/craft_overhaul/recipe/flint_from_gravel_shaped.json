@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "g": "minecraft:gravel"
+  },
+  "pattern": [
+    "ggg"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:flint"
+  }
+}

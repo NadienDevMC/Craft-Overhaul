@@ -3,13 +3,24 @@
   "criteria": {
     "threw_diamond": {
       "conditions": {
-        "items": [
+        "entity": [
           {
-            "items": "minecraft:diamond"
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "distance": {
+                "absolute": {
+                  "min": 0.001
+                }
+              }
+            }
           }
-        ]
+        ],
+        "item": {
+          "items": "minecraft:diamond"
+        }
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:thrown_item_picked_up_by_entity"
     }
   },
   "display": {

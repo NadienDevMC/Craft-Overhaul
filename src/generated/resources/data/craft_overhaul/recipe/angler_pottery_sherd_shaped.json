@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "l": "minecraft:brick",
+    "t": "minecraft:fishing_rod"
+  },
+  "pattern": [
+    "l",
+    "t"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:angler_pottery_sherd"
+  }
+}

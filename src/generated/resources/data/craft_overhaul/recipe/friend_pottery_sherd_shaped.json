@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "l": "minecraft:brick",
+    "t": "minecraft:emerald"
+  },
+  "pattern": [
+    "l",
+    "t"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:friend_pottery_sherd"
+  }
+}

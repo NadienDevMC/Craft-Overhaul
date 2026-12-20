@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "minecraft:lime_dye",
+    "b": "minecraft:lime_dye",
+    "d": "minecraft:diamond",
+    "e": "minecraft:echo_shard",
+    "o": "minecraft:obsidian"
+  },
+  "pattern": [
+    "ddd",
+    "aeb",
+    "ooo"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:music_disc_far"
+  }
+}

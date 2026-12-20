@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": "minecraft:dragon_breath",
+    "n": "minecraft:nether_star",
+    "o": "minecraft:obsidian"
+  },
+  "pattern": [
+    "ooo",
+    "ono",
+    "odo"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:dragon_egg"
+  }
+}
